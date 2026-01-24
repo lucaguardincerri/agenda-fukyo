@@ -12,12 +12,12 @@ export default function Navbar() {
 
   return (
     <nav className="bg-white shadow-md p-4 flex justify-between items-center sticky top-0 z-50">
-      <h1 className="text-2xl font-black text-gray-800 text-center my-8 uppercase tracking-widest">   Agenda Gruppo FUKYO </h1>
+      <h1 className="text-xl font-black text-gray-800 text-center my-8 uppercase tracking-widest">🪷Gruppo FUKYO - Settore SHIN'ICHI - Capitolo DHARANI🪷</h1>
       
       <div>
         {user ? (
           <div className="flex items-center gap-4">
-            <span className="text-sm text-green-600 font-medium">Ciao, Admin</span>
+            <span className="text-sm text-green-600 font-medium">Ciao, Foffo</span>
             <button onClick={() => signOut(auth)} className="text-xs bg-gray-200 px-3 py-1 rounded">Logout</button>
           </div>
         ) : (
