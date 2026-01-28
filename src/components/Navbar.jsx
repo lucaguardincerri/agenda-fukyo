@@ -1,13 +1,31 @@
 import { auth } from "../firebase";
 import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
-import { useAuthState } from "react-firebase-hooks/auth"; // Se non l'hai, installala con: npm install react-firebase-hooks
+import { useAuthState } from "react-firebase-hooks/auth";
+
+const ALLOWED_EMAILS = ["luca.guardincerri@gmail.com", "c.chiararizzo@gmail.com","luca.guardincerri@delpresto.it"];
 
 export default function Navbar() {
   const [user] = useAuthState(auth);
 
   const login = () => {
     const provider = new GoogleAuthProvider();
-    signInWithPopup(auth, provider);
+    signInWithPopup(auth, provider).then((result) => {
+      if (!ALLOWED_EMAILS.includes(result.user.email)) {
+        signOut(auth);
+        alert("Accesso negato: questo account non è autorizzato!");
+      }
+    });
+  };
+
+  const switchAccount = () => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    signInWithPopup(auth, provider).then((result) => {
+      if (!ALLOWED_EMAILS.includes(result.user.email)) {
+        signOut(auth);
+        alert("Accesso negato: questo account non è autorizzato!");
+      }
+    });
   };
 
   return (
@@ -17,7 +35,8 @@ export default function Navbar() {
       <div>
         {user ? (
           <div className="flex items-center gap-4">
-            <span className="text-sm text-green-600 font-medium">Ciao, Foffo</span>
+            <span className="text-sm text-green-600 font-medium">Ciao, {user.displayName || 'Foffo'}</span>
+            <button onClick={switchAccount} className="text-xs bg-blue-200 px-3 py-1 rounded hover:bg-blue-300">Cambia Account</button>
             <button onClick={() => signOut(auth)} className="text-xs bg-gray-200 px-3 py-1 rounded">Logout</button>
           </div>
         ) : (
